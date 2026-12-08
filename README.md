@@ -10,3 +10,10 @@ App destinado para listagem de vagas de acordo com currículo do perfil utilizan
 - Spring 4.2.0
 - Flyway
 - PostgreSQL
+- Keycloak
+
+## Execução
+
+```
+docker compose up -d             # sobe o resto
+```
