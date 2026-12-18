@@ -3,6 +3,9 @@ package com.jean.app_vagas.entity;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -42,6 +45,7 @@ public class Vaga {
     @Column(name = "empresa")
     private String empresa;
 
+    @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "modalidades", columnDefinition = "text[]")
     @Enumerated(EnumType.STRING)
     private Modalidade[] modalidade;
@@ -59,6 +63,7 @@ public class Vaga {
     @Column(name = "valor", precision = 10, scale = 2)
     private BigDecimal valor;
 
+    @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "tecnologias", columnDefinition = "text[]")
     private String[] tecnologias;
 }

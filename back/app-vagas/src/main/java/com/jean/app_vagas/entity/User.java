@@ -31,6 +31,7 @@ public class User {
     private String curriculo;
 
     // Trocar por uma tabela de tecnologias e usar FK futuramente
+    @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "tecnologias", columnDefinition = "text[]")
     private String[] tecnologias;
 
