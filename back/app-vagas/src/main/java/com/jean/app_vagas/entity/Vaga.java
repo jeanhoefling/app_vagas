@@ -6,6 +6,9 @@ import java.time.LocalDate;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import com.jean.app_vagas.enums.Modalidade;
+import com.jean.app_vagas.enums.Nivel;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -26,8 +29,6 @@ import lombok.Setter;
 @Entity
 @Table(name = "vagas")
 public class Vaga {
-    public enum Modalidade { PRESENCIAL, REMOTO, HIBRIDO }
-    public enum Nivel {BOLSA, ESTAGIO, JUNIOR, PLENO, SENIOR}
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

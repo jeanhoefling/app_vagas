@@ -1,0 +1,62 @@
+package com.jean.app_vagas.specification;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.data.jpa.domain.Specification;
+
+import com.jean.app_vagas.dto.VagaFiltroDto;
+import com.jean.app_vagas.entity.Vaga;
+import com.jean.app_vagas.enums.Modalidade;
+import com.jean.app_vagas.enums.Nivel;
+
+public class VagaSpecification {
+    public static Specification<Vaga> filtrar (VagaFiltroDto filtros) {
+        return Specification
+            .where(nivelIgual(filtros.nivel()))
+            .and(modalidadeEm(filtros.modalidade()))
+            .and(cargaHorariaMaxima(filtros.cargaHorariaMax()))
+            .and(valorMinimo(filtros.valorMin()));
+    }
+
+    private static Specification<Vaga> nivelIgual (Nivel nivel) {
+        return (root, query, cb) -> {
+            if (nivel == null) {
+                return cb.conjunction();
+            }
+
+            return cb.equal(root.get("nivel"), nivel);
+        };
+    }
+
+    private static Specification<Vaga> modalidadeEm (List<Modalidade> modalidades) {
+        return (root, query, cb) -> {
+            if (modalidades == null || modalidades.isEmpty()) {
+                return cb.conjunction();
+            }
+
+            return root.get("modalidade").in(modalidades);
+        };
+    }
+
+    private static Specification<Vaga> cargaHorariaMaxima (Integer cargaHorariaMax) {
+        return (root, query, cb) -> {
+            if (cargaHorariaMax == null) {
+                return cb.conjunction();
+            }
+
+            return cb.lessThanOrEqualTo(root.get("cargaHoraria"), cargaHorariaMax);
+        };
+    }
+
+    private static Specification<Vaga> valorMinimo (BigDecimal valor) {
+        return (root, query, cb) -> {
+            if (valor == null) {
+                return cb.conjunction();
+            }
+
+            return cb.greaterThanOrEqualTo(root.get("valor"), valor);
+        };
+    }
+}
+ 
