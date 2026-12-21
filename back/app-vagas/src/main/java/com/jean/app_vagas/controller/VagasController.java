@@ -23,7 +23,7 @@ public class VagasController {
         this.vagasService = vagasService;
     }
 
-    @GetMapping("/")
+    @GetMapping
     public List<Vaga> listarVagas(@ModelAttribute VagaFiltroDto filtros) {
         return vagasService.listarVagas(filtros);
     }

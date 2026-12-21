@@ -3,6 +3,7 @@ package com.jean.app_vagas.specification;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.springframework.data.jpa.domain.Specification;
 
 import com.jean.app_vagas.dto.VagaFiltroDto;
@@ -35,7 +36,9 @@ public class VagaSpecification {
                 return cb.conjunction();
             }
 
-            return root.get("modalidade").in(modalidades);
+            var hcb = (HibernateCriteriaBuilder) cb;
+            return hcb.arrayIntersects(root.<Modalidade[]>get("modalidade"),
+                modalidades.toArray(Modalidade[]::new));
         };
     }
 
