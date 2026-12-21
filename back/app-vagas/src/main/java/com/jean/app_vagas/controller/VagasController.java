@@ -8,7 +8,10 @@ import com.jean.app_vagas.entity.Vaga;
 import com.jean.app_vagas.service.VagasService;
 
 import java.util.List;
+import java.util.UUID;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
@@ -24,8 +27,10 @@ public class VagasController {
     }
 
     @GetMapping
-    public List<Vaga> listarVagas(@ModelAttribute VagaFiltroDto filtros) {
-        return vagasService.listarVagas(filtros);
+    public List<Vaga> listarVagas(@AuthenticationPrincipal Jwt jwt,
+        @ModelAttribute VagaFiltroDto filtros) {
+
+        return vagasService.listarVagas(UUID.fromString(jwt.getSubject()), filtros);
     }
     
 }

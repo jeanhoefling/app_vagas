@@ -7,17 +7,34 @@ import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.springframework.data.jpa.domain.Specification;
 
 import com.jean.app_vagas.dto.VagaFiltroDto;
+import com.jean.app_vagas.entity.UserVaga;
 import com.jean.app_vagas.entity.Vaga;
 import com.jean.app_vagas.enums.Modalidade;
 import com.jean.app_vagas.enums.Nivel;
 
 public class VagaSpecification {
-    public static Specification<Vaga> filtrar (VagaFiltroDto filtros) {
+    public static Specification<Vaga> filtrar (VagaFiltroDto filtros, Integer userId) {
         return Specification
-            .where(nivelIgual(filtros.nivel()))
+            .where(userLogado(userId))
+            .and(nivelIgual(filtros.nivel()))
             .and(modalidadeEm(filtros.modalidade()))
             .and(cargaHorariaMaxima(filtros.cargaHorariaMax()))
             .and(valorMinimo(filtros.valorMin()));
+    }
+
+    private static Specification<Vaga> userLogado (Integer userId) {
+        return (root, query, cb) -> {
+            var sub = query.subquery(Integer.class); 
+            var uv = sub.from(UserVaga.class);
+
+            sub.select(cb.literal(1))
+            .where(
+                cb.equal(uv.get("vaga"), root),
+                cb.equal(uv.get("user").get("id"), userId),
+                cb.isFalse(uv.get("oculta")));
+
+            return cb.exists(sub);
+        };
     }
 
     private static Specification<Vaga> nivelIgual (Nivel nivel) {
