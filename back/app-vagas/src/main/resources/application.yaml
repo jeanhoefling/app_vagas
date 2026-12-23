@@ -2,6 +2,9 @@ spring:
   application:
     name: app-vagas
 
+  config:
+    import: "optional:file:.env[.properties]"
+
   datasource:
     url: jdbc:postgresql://localhost:5432/app_vagas
     username: jean
@@ -26,3 +29,7 @@ spring:
 
 server:
   port: 8080
+
+gemini:
+  api-key: ${GEMINI_API_KEY}
+  model: gemini-3.5-flash
