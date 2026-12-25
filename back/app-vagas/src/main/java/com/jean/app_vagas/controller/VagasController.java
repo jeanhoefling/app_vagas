@@ -19,6 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -43,10 +45,19 @@ public class VagasController {
         return vagasService.listarVagas(UUID.fromString(jwt.getSubject()), filtros);
     }
 
+    @PatchMapping("/{vagaId}/ocultar")
+    public ResponseEntity<Void> ocultarVaga (@AuthenticationPrincipal Jwt jwt,
+        @PathVariable Integer vagaId) {
+
+            vagasService.ocultarVaga(UUID.fromString(jwt.getSubject()), vagaId);
+
+            return ResponseEntity.noContent().build();
+    }
+
     @PostMapping()
     public ResponseEntity<List<VagaResponseDto>> cadastrarVagas (@AuthenticationPrincipal Jwt jwt,
         @RequestBody List<VagaRequestDto> vagas) {
-            
+
         List<VagaResponseDto> vagasResponse = vagasService.cadastrarVagas(
             UUID.fromString(jwt.getSubject()), vagas);
 

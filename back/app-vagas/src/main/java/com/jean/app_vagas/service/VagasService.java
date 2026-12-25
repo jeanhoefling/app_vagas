@@ -15,8 +15,10 @@ import com.jean.app_vagas.dto.VagaRequestDto;
 import com.jean.app_vagas.dto.VagaResponseDto;
 import com.jean.app_vagas.entity.User;
 import com.jean.app_vagas.entity.UserVaga;
+import com.jean.app_vagas.entity.UserVagaId;
 import com.jean.app_vagas.entity.Vaga;
 import com.jean.app_vagas.enums.Modalidade;
+import com.jean.app_vagas.exception.UserVagaNotFoundException;
 import com.jean.app_vagas.repository.UsersVagasRepository;
 import com.jean.app_vagas.repository.VagasRepository;
 import com.jean.app_vagas.specification.VagaSpecification;
@@ -44,6 +46,21 @@ public class VagasService {
         Specification<Vaga> spec = VagaSpecification.filtrar(filtros, user.getId());
 
         return vagasRepository.findAll(spec);
+    }
+
+    public void ocultarVaga (UUID keycloakId, Integer vagaId) {
+
+        User user = userService.obterOuCriar(keycloakId);
+        
+        UserVagaId userVagaId = new UserVagaId(user.getId(), vagaId);
+
+        UserVaga userVaga = usersVagasRepository.findById(userVagaId).orElseThrow(
+            () -> new UserVagaNotFoundException("Associação entre usuário e vaga não encontrada")
+        );
+
+        userVaga.setOculta(true);
+        
+        usersVagasRepository.save(userVaga);
     }
 
     public List<VagaResponseDto> cadastrarVagas (UUID keycloakId, List<VagaRequestDto> vagas) {
