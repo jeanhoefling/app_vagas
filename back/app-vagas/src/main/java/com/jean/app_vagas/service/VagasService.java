@@ -8,9 +8,9 @@ import java.util.UUID;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import com.jean.app_vagas.dto.GeminiContextoDto;
+//import com.jean.app_vagas.dto.GeminiContextoDto;
 import com.jean.app_vagas.dto.VagaFiltroDto;
-import com.jean.app_vagas.dto.VagaGeminiDto;
+//import com.jean.app_vagas.dto.VagaGeminiDto;
 import com.jean.app_vagas.dto.VagaRequestDto;
 import com.jean.app_vagas.dto.VagaResponseDto;
 import com.jean.app_vagas.entity.User;
@@ -29,15 +29,15 @@ public class VagasService {
     private final VagasRepository vagasRepository;
     private final UsersVagasRepository usersVagasRepository;
     private final UserService userService;
-    private final GeminiService geminiService;
+    /* private final GeminiService geminiService */;
 
     public VagasService (VagasRepository vagasRepository, UserService userService,
-        GeminiService geminiService, UsersVagasRepository usersVagasRepository
+        /*GeminiService geminiService,*/ UsersVagasRepository usersVagasRepository
     ) {
         this.vagasRepository = vagasRepository;
         this.usersVagasRepository = usersVagasRepository;
         this.userService = userService;
-        this.geminiService = geminiService;
+        /*this.geminiService = geminiService;*/
     }
 
     public List<Vaga> listarVagas (UUID keycloakId, VagaFiltroDto filtros) {
@@ -98,8 +98,8 @@ public class VagasService {
     }
 
 
-    // Não funciona no momento porque o plano free do gemini não permite google search para buscar
-    // as vagas
+    /* Não funciona no momento porque o plano free do gemini não permite google search para buscar
+    as vagas
     public List<VagaGeminiDto>  buscarVagas (UUID keycloakId, VagaFiltroDto filtros) {
 
         User user = userService.obterOuCriar(keycloakId);
@@ -110,4 +110,5 @@ public class VagasService {
         return geminiService.buscarVagas(contexto);
 
     }
+    */
 }

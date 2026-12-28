@@ -11,6 +11,7 @@ App destinado para listagem de vagas de acordo com currículo do perfil utilizan
 - Flyway
 - PostgreSQL
 - Keycloak
+- Angular 22.3.0
 
 ## Execução
 

@@ -65,14 +65,14 @@ public class VagasController {
     }
     
 
-    // Não funciona no momento porque o plano free do gemini não permite google search para buscar
-    // as vagas
+    /* Não funciona no momento porque o plano free do gemini não permite google search para buscar
+    as vagas
     @PostMapping("/buscar")
     public List<VagaGeminiDto> buscarVagas(@AuthenticationPrincipal Jwt jwt,
         @ModelAttribute VagaFiltroDto filtros) {
 
         return vagasService.buscarVagas(UUID.fromString(jwt.getSubject()), filtros);
     }
-    
+    */
     
 }

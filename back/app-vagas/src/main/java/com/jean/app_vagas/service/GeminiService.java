@@ -1,4 +1,4 @@
-package com.jean.app_vagas.service;
+/*package com.jean.app_vagas.service;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -105,3 +105,5 @@ public class GeminiService {
             "required", List.of("vagas"));
     }
 }
+
+*/
